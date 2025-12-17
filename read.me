@@ -4,3 +4,18 @@ vim.opt.tabstop = 4      -- 按下 Tab 鍵時顯示的寬度
 vim.opt.shiftwidth = 4   -- 自動縮排時的寬度 (例如按 >> 時)
 vim.opt.softtabstop = 4  -- 編輯模式下按 Backspace 可以一次刪除 4 格
 vim.opt.expandtab = true -- 將 Tab 鍵轉換為實際的空白鍵 (Spaces)
+if vim.fn.has("wsl") == 1 then
+  vim.g.clipboard = {
+    name = "WslClipboard",
+    copy = {
+      ["+"] = "clip.exe",
+      ["*"] = "clip.exe",
+    },
+    -- 重點在這裡：貼上時透過 tr -d '\r' 把 ^M 刪掉
+    paste = {
+      ["+"] = 'powershell.exe -c [Console]::Out.Write($(Get-Clipboard -Raw).tostring().replace("`r", ""))',
+      ["*"] = 'powershell.exe -c [Console]::Out.Write($(Get-Clipboard -Raw).tostring().replace("`r", ""))',
+    },
+    cache_enabled = 0,
+  }
+end
